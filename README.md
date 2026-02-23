@@ -42,8 +42,8 @@ To install Video URL Grabber as an unpacked extension in your Chromium-based bro
 
 1.  **Download the repository:**
     ```bash
-    git clone https://github.com/your-username/video-url-grabber.git # Replace with actual repo URL
-    cd video-url-grabber
+    git clone https://github.com/andrey4korop/video_url_grabber_chrome_extension.git # Replace with actual repo URL
+    cd video_url_grabber_chrome_extension
     ```
 2.  **Open Extension Management:**
     *   For Chrome: Go to `chrome://extensions`
