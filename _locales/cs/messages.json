@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Vyhledávání videí není na systémových stránkách možné."
+  },
+  "videoNotFound": {
+    "message": "Video nenalezeno."
+  },
+  "videosFound": {
+    "message": "Nalezená videa: $1"
+  },
+  "copyLink": {
+    "message": "Kopírovat odkaz"
+  },
+  "copyForMpv": {
+    "message": "Kopírovat pro mpv"
+  },
+  "copied": {
+    "message": "Zkopírováno!"
+  },
+  "scriptExecutionError": {
+    "message": "Chyba provedení skriptu."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Nalezená videa:"
+  },
+  "searchingVideos": {
+    "message": "Vyhledávám videa..."
+  }
+}

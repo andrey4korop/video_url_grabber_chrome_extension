@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Vaizdo įrašų paieška sistemos puslapiuose negalima."
+  },
+  "videoNotFound": {
+    "message": "Vaizdo įrašas nerastas."
+  },
+  "videosFound": {
+    "message": "Rasta vaizdo įrašų: $1"
+  },
+  "copyLink": {
+    "message": "Kopijuoti nuorodą"
+  },
+  "copyForMpv": {
+    "message": "Kopijuoti mpv"
+  },
+  "copied": {
+    "message": "Nukopijuota!"
+  },
+  "scriptExecutionError": {
+    "message": "Scenarijaus vykdymo klaida."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Rasta vaizdo įrašų:"
+  },
+  "searchingVideos": {
+    "message": "Ieškoma vaizdo įrašų..."
+  }
+}

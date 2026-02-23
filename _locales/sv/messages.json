@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Videosökning är inte möjlig på systemsidor."
+  },
+  "videoNotFound": {
+    "message": "Video hittades inte."
+  },
+  "videosFound": {
+    "message": "Hittade videor: $1"
+  },
+  "copyLink": {
+    "message": "Kopiera länk"
+  },
+  "copyForMpv": {
+    "message": "Kopiera för mpv"
+  },
+  "copied": {
+    "message": "Kopierat!"
+  },
+  "scriptExecutionError": {
+    "message": "Skriptkörningsfel."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Hittade videor:"
+  },
+  "searchingVideos": {
+    "message": "Söker efter videor..."
+  }
+}

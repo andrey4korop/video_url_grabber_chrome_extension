@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Търсенето на видео не е възможно на системни страници."
+  },
+  "videoNotFound": {
+    "message": "Видео не е намерено."
+  },
+  "videosFound": {
+    "message": "Намерени видеа: $1"
+  },
+  "copyLink": {
+    "message": "Копиране на връзка"
+  },
+  "copyForMpv": {
+    "message": "Копиране за mpv"
+  },
+  "copied": {
+    "message": "Копирано!"
+  },
+  "scriptExecutionError": {
+    "message": "Грешка при изпълнение на скрипт."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Намерени видеа:"
+  },
+  "searchingVideos": {
+    "message": "Търсене на видеа..."
+  }
+}

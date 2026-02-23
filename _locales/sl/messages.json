@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Iskanje videoposnetkov ni mogoče na sistemskih straneh."
+  },
+  "videoNotFound": {
+    "message": "Videoposnetka ni bilo mogoče najti."
+  },
+  "videosFound": {
+    "message": "Najdeni videoposnetki: $1"
+  },
+  "copyLink": {
+    "message": "Kopiraj povezavo"
+  },
+  "copyForMpv": {
+    "message": "Kopiraj za mpv"
+  },
+  "copied": {
+    "message": "Kopirano!"
+  },
+  "scriptExecutionError": {
+    "message": "Napaka pri izvajanju skripta."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Najdeni videoposnetki:"
+  },
+  "searchingVideos": {
+    "message": "Iskanje videoposnetkov..."
+  }
+}

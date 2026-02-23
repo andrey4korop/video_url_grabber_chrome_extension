@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Ní féidir físeáin a chuardach ar leathanaigh chórais."
+  },
+  "videoNotFound": {
+    "message": "Níor aimsíodh físeán."
+  },
+  "videosFound": {
+    "message": "Físeáin aimsithe: $1"
+  },
+  "copyLink": {
+    "message": "Cóipeáil nasc"
+  },
+  "copyForMpv": {
+    "message": "Cóipeáil do mpv"
+  },
+  "copied": {
+    "message": "Cóipeáladh!"
+  },
+  "scriptExecutionError": {
+    "message": "Earráid forghníomhaithe script."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Físeáin aimsithe:"
+  },
+  "searchingVideos": {
+    "message": "Ag cuardach físeáin..."
+  }
+}

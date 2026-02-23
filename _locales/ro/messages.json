@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Căutarea video nu este posibilă pe paginile de sistem."
+  },
+  "videoNotFound": {
+    "message": "Videoclipul nu a fost găsit."
+  },
+  "videosFound": {
+    "message": "Videoclipuri găsite: $1"
+  },
+  "copyLink": {
+    "message": "Copiază link"
+  },
+  "copyForMpv": {
+    "message": "Copiază pentru mpv"
+  },
+  "copied": {
+    "message": "Copiat!"
+  },
+  "scriptExecutionError": {
+    "message": "Eroare de execuție a scriptului."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Videoclipuri găsite:"
+  },
+  "searchingVideos": {
+    "message": "Se caută videoclipuri..."
+  }
+}

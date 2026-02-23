@@ -1,6 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Video URL Grabber",
+  "description": "A powerful Chrome/Edge extension designed to quickly extract video URLs from any web page, offering convenient options to copy them to the clipboard or generate commands for playing in mpv.",
   "version": "1.0",
   "permissions": ["activeTab", "scripting"],
   "host_permissions": [
@@ -13,5 +14,10 @@
       "128": "icon.png"
     },
     "default_popup": "popup.html"
-  }
+  },
+  "icons": {
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "default_locale": "en"
 }

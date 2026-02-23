@@ -1,38 +1,49 @@
+const COPY_SUCCESS_COLOR = "#34a853";
+const BUTTON_DEFAULT_COLOR = "#4285f4";
+const MESSAGE_TIMEOUT = 2000; // milliseconds
+
 document.addEventListener('DOMContentLoaded', async () => {
+  processI18n();
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
-    const status = document.getElementById('status');
-    // Перевірка: чи не є сторінка системною (chrome:// або edge://)
-    if (tab.url.startsWith('chrome://') || tab.url.startsWith('edge://') || tab.url.startsWith('about:')) {
-        status.innerText = "На системних сторінках пошук відео неможливий.";
-        status.style.color = "orange";
-        return; // Зупиняємо виконання
-    }
-    if (tab.url.includes("youtube.com/watch") || tab.url.includes("youtu.be/")){
-        let allUrls = [tab.url];
-        allUrls.forEach(renderResult);
-    }else{
-        chrome.scripting.executeScript({
-            target: { tabId: tab.id, allFrames: true }, // Тепер шукає в усіх фреймах
-            func: grabVideoSrc,
-        }, (results) => {
-            let allUrls = [];
-            if (results){
-                // Збираємо всі посилання в один масив та видаляємо дублікати
-                allUrls = [...new Set(results
-                    .map(res => res.result)
-                    .flat() // на випадок якщо в одному фреймі кілька відео
-                    .filter(url => url !== null))];
-            }
-            if (allUrls.length > 0) {
-                status.innerText = `Знайдено відео: ${allUrls.length}`;
-                allUrls.forEach(renderResult);
-            } else {
-                status.innerText = "Відео не знайдено.";
-                status.style.color = "red";
-            }
-        });
-    }
+  const status = document.getElementById('status');
+
+  // Check for system pages (chrome:// or edge:// or about:)
+  if (tab.url.startsWith('chrome://') || tab.url.startsWith('edge://') || tab.url.startsWith('about:')) {
+    status.innerText = chrome.i18n.getMessage("systemPageBlocked");
+    status.style.color = "orange";
+    return; // Stop execution
+  }
+
+  // Handle YouTube links directly
+  if (tab.url.includes("youtube.com/watch") || tab.url.includes("youtu.be/")) {
+    const allUrls = [tab.url];
+    renderResults(allUrls, status); // Call a new function to render results
+  } else {
+    // Execute script in all frames to grab video sources
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id, allFrames: true },
+      func: grabVideoSrc,
+    }, (results) => {
+      if (chrome.runtime.lastError) {
+        console.error("Error executing script:", chrome.runtime.lastError.message);
+        status.innerText = chrome.i18n.getMessage("scriptExecutionError");
+        status.style.color = "red";
+        return;
+      }
+
+      let allUrls = [];
+      if (results) {
+        // Collect all URLs into one array and remove duplicates
+        allUrls = [...new Set(results
+          .filter(res => res && res.result) // Filter out null or undefined results from frames
+          .map(res => res.result)
+          .flat() // in case multiple videos in one frame
+          .filter(url => url !== null && url !== undefined && url !== ''))]; // Further filter for null, undefined, or empty strings
+      }
+      renderResults(allUrls, status); // Call a new function to render results
+    });
+  }
 });
 
 function grabVideoSrc() {
@@ -42,37 +53,67 @@ function grabVideoSrc() {
   });
 }
 
-function renderResult(url, index){
-    const videoListContainer = document.getElementById('videoList');
-    const item = document.createElement('div');
-    item.className = 'video-item';
-    item.innerHTML = `
-                      <div class="url-text">${url}</div>
-                      <button id="copy-${index}">Копіювати посилання</button>
-                      <button id="copy-mpv-${index}">Копіювати для mpv</button>
-                    `;
-
-    videoListContainer.appendChild(item);
-    // Додаємо подію для кнопки копіювання
-    const btn = document.getElementById(`copy-${index}`);
-    btn.addEventListener('click', ()=>copyFn(url, btn));
-    const btn2 = document.getElementById(`copy-mpv-${index}`);
-    btn2.addEventListener('click', ()=>copyFn(textToMpv(url), btn2));
-}
-function copyFn(url, btn){
-    return copyToClipboard(url).then(() => {
-        const backupText = btn.innerText;
-        btn.innerText = "Скопійовано!";
-        btn.style.background = "#34a853";
-        setTimeout(() => {
-            btn.innerText = backupText;
-            btn.style.background = "#4285f4";
-        }, 2000);
+function renderResults(urls, statusElement) {
+  const videoListContainer = document.getElementById('videoList');
+  if (urls.length > 0) {
+    statusElement.innerText = chrome.i18n.getMessage("videosFound", [String(urls.length)]);
+    const fragment = document.createDocumentFragment();
+    urls.forEach((url, index) => {
+      const item = createVideoItem(url, index);
+      fragment.appendChild(item);
     });
+    videoListContainer.appendChild(fragment);
+  } else {
+    statusElement.innerText = chrome.i18n.getMessage("videoNotFound");
+    statusElement.style.color = "red";
+  }
 }
-function copyToClipboard(text){
-    return navigator.clipboard.writeText(text);
+
+function createVideoItem(url, index) {
+  const item = document.createElement('div');
+  item.className = 'video-item';
+
+  const urlText = document.createElement('div');
+  urlText.className = 'url-text';
+  urlText.innerText = url;
+  item.appendChild(urlText);
+
+  const copyBtn = document.createElement('button');
+  copyBtn.innerText = chrome.i18n.getMessage("copyLink");
+  copyBtn.addEventListener('click', () => copyFn(url, copyBtn));
+  item.appendChild(copyBtn);
+
+  const copyMpvBtn = document.createElement('button');
+  copyMpvBtn.innerText = chrome.i18n.getMessage("copyForMpv");
+  copyMpvBtn.addEventListener('click', () => copyFn(textToMpv(url), copyMpvBtn));
+  item.appendChild(copyMpvBtn);
+
+  return item;
 }
-function textToMpv(text){
-    return text = `mpv "${text}"`;
+
+function copyFn(url, btn) {
+  return copyToClipboard(url).then(() => {
+    const backupText = btn.innerText;
+    btn.innerText = chrome.i18n.getMessage("copied");
+    btn.style.background = COPY_SUCCESS_COLOR;
+    setTimeout(() => {
+      btn.innerText = backupText;
+      btn.style.background = BUTTON_DEFAULT_COLOR;
+    }, MESSAGE_TIMEOUT);
+  });
+}
+
+function copyToClipboard(text) {
+  return navigator.clipboard.writeText(text);
+}
+
+function textToMpv(text) {
+  return chrome.i18n.getMessage("mpvPrefix") + `"${text}"`;
+}
+function processI18n() {
+  const elements = document.querySelectorAll('[i18n-content]');
+  for (const element of elements) {
+    const messageKey = element.getAttribute('i18n-content');
+    element.textContent = chrome.i18n.getMessage(messageKey);
+  }
 }

@@ -29,14 +29,15 @@
       padding: 5px;
       font-size: 12px;
       width: 49%;
+      margin: 0 0.5%;
     }
     button:hover { background: #357ae8; }
     #status { font-size: 12px; color: #666; margin-bottom: 10px; }
   </style>
 </head>
 <body>
-  <h3>Знайдені відео:</h3>
-  <div id="status">Пошук відео...</div>
+  <h3 i18n-content="foundVideosTitle"></h3>
+  <div id="status" i18n-content="searchingVideos"></div>
   <div id="videoList"></div>
   <script src="popup.js"></script>
 </body>

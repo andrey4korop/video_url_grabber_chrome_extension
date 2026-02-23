@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Zoeken naar video's is niet mogelijk op systeempagina's."
+  },
+  "videoNotFound": {
+    "message": "Video niet gevonden."
+  },
+  "videosFound": {
+    "message": "Video's gevonden: $1"
+  },
+  "copyLink": {
+    "message": "Kopieer link"
+  },
+  "copyForMpv": {
+    "message": "Kopieer voor mpv"
+  },
+  "copied": {
+    "message": "Gekopieerd!"
+  },
+  "scriptExecutionError": {
+    "message": "Fout bij scriptuitvoering."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Gevonden video's:"
+  },
+  "searchingVideos": {
+    "message": "Video's zoeken..."
+  }
+}

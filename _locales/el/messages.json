@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Η αναζήτηση βίντεο δεν είναι δυνατή σε σελίδες συστήματος."
+  },
+  "videoNotFound": {
+    "message": "Δεν βρέθηκε βίντεο."
+  },
+  "videosFound": {
+    "message": "Βρέθηκαν βίντεο: $1"
+  },
+  "copyLink": {
+    "message": "Αντιγραφή συνδέσμου"
+  },
+  "copyForMpv": {
+    "message": "Αντιγραφή για mpv"
+  },
+  "copied": {
+    "message": "Αντιγράφηκε!"
+  },
+  "scriptExecutionError": {
+    "message": "Σφάλμα εκτέλεσης σεναρίου."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Βρέθηκαν βίντεο:"
+  },
+  "searchingVideos": {
+    "message": "Αναζήτηση βίντεο..."
+  }
+}

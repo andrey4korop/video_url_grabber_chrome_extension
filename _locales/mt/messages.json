@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "It-tfittxija tal-vidjows mhix possibbli fuq paġni tas-sistema."
+  },
+  "videoNotFound": {
+    "message": "Video ma nstabx."
+  },
+  "videosFound": {
+    "message": "Vidjows misjuba: $1"
+  },
+  "copyLink": {
+    "message": "Ikkopja link"
+  },
+  "copyForMpv": {
+    "message": "Ikkopja għal mpv"
+  },
+  "copied": {
+    "message": "Ikkupjat!"
+  },
+  "scriptExecutionError": {
+    "message": "Żball fl-eżekuzzjoni tal-iskript."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Vidjows misjuba:"
+  },
+  "searchingVideos": {
+    "message": "Qed infittex vidjows..."
+  }
+}

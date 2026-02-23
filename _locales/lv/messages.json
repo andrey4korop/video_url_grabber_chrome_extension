@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Video meklēšana sistēmas lapās nav iespējama."
+  },
+  "videoNotFound": {
+    "message": "Video nav atrasts."
+  },
+  "videosFound": {
+    "message": "Atrasti video: $1"
+  },
+  "copyLink": {
+    "message": "Kopēt saiti"
+  },
+  "copyForMpv": {
+    "message": "Kopēt priekš mpv"
+  },
+  "copied": {
+    "message": "Nokopēts!"
+  },
+  "scriptExecutionError": {
+    "message": "Skripta izpildes kļūda."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Atrasti video:"
+  },
+  "searchingVideos": {
+    "message": "Meklē video..."
+  }
+}

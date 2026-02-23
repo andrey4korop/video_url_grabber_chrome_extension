@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Süsteemilehtedel pole videootsing võimalik."
+  },
+  "videoNotFound": {
+    "message": "Videot ei leitud."
+  },
+  "videosFound": {
+    "message": "Leitud videod: $1"
+  },
+  "copyLink": {
+    "message": "Kopeeri link"
+  },
+  "copyForMpv": {
+    "message": "Kopeeri mpv jaoks"
+  },
+  "copied": {
+    "message": "Kopeeritud!"
+  },
+  "scriptExecutionError": {
+    "message": "Skripti käivitamise viga."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Leitud videod:"
+  },
+  "searchingVideos": {
+    "message": "Videote otsimine..."
+  }
+}

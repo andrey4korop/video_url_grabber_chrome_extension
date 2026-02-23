@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Pretraživanje videozapisa nije moguće na sistemskim stranicama."
+  },
+  "videoNotFound": {
+    "message": "Videozapis nije pronađen."
+  },
+  "videosFound": {
+    "message": "Pronađeni videozapisi: $1"
+  },
+  "copyLink": {
+    "message": "Kopiraj poveznicu"
+  },
+  "copyForMpv": {
+    "message": "Kopiraj za mpv"
+  },
+  "copied": {
+    "message": "Kopirano!"
+  },
+  "scriptExecutionError": {
+    "message": "Greška pri izvršavanju skripte."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Pronađeni videozapisi:"
+  },
+  "searchingVideos": {
+    "message": "Tražim videozapise..."
+  }
+}

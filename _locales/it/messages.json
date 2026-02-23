@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "La ricerca di video non è possibile sulle pagine di sistema."
+  },
+  "videoNotFound": {
+    "message": "Video non trovato."
+  },
+  "videosFound": {
+    "message": "Video trovati: $1"
+  },
+  "copyLink": {
+    "message": "Copia link"
+  },
+  "copyForMpv": {
+    "message": "Copia per mpv"
+  },
+  "copied": {
+    "message": "Copiato!"
+  },
+  "scriptExecutionError": {
+    "message": "Errore di esecuzione dello script."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Video trovati:"
+  },
+  "searchingVideos": {
+    "message": "Ricerca video..."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "На системних сторінках пошук відео неможливий."
+  },
+  "videoNotFound": {
+    "message": "Відео не знайдено."
+  },
+  "videosFound": {
+    "message": "Знайдено відео: $1"
+  },
+  "copyLink": {
+    "message": "Копіювати посилання"
+  },
+  "copyForMpv": {
+    "message": "Копіювати для mpv"
+  },
+  "copied": {
+    "message": "Скопійовано!"
+  },
+  "scriptExecutionError": {
+    "message": "Помилка при виконанні скрипту."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Знайдені відео:"
+  },
+  "searchingVideos": {
+    "message": "Пошук відео..."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "systemPageBlocked": {
+    "message": "Rendszeroldalakon a videókeresés nem lehetséges."
+  },
+  "videoNotFound": {
+    "message": "Videó nem található."
+  },
+  "videosFound": {
+    "message": "Talált videók: $1"
+  },
+  "copyLink": {
+    "message": "Link másolása"
+  },
+  "copyForMpv": {
+    "message": "Másolás mpv-hez"
+  },
+  "copied": {
+    "message": "Másolva!"
+  },
+  "scriptExecutionError": {
+    "message": "Szkript végrehajtási hiba."
+  },
+  "mpvPrefix": {
+    "message": "mpv "
+  },
+  "foundVideosTitle": {
+    "message": "Talált videók:"
+  },
+  "searchingVideos": {
+    "message": "Videók keresése..."
+  }
+}
