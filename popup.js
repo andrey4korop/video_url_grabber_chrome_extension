@@ -1,75 +1,89 @@
 const COPY_SUCCESS_COLOR = "#34a853";
 const BUTTON_DEFAULT_COLOR = "#4285f4";
-const MESSAGE_TIMEOUT = 2000; // milliseconds
+const MESSAGE_TIMEOUT = 2000;
+
+const STATUS_COLORS = {
+  WARNING: "orange",
+  ERROR: "red",
+};
+
+const i18n = (key, substitutions) => chrome.i18n.getMessage(key, substitutions);
 
 document.addEventListener('DOMContentLoaded', async () => {
   processI18n();
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const url = tab.url;
 
   const status = document.getElementById('status');
+  const isSystemPage = url.startsWith('chrome://') || url.startsWith('edge://') || url.startsWith('about:');
+  const isYoutube = url.includes("youtube.com/watch") || url.includes("youtu.be/");
 
-  // Check for system pages (chrome:// or edge:// or about:)
-  if (tab.url.startsWith('chrome://') || tab.url.startsWith('edge://') || tab.url.startsWith('about:')) {
-    status.innerText = chrome.i18n.getMessage("systemPageBlocked");
-    status.style.color = "orange";
-    return; // Stop execution
+  if (isSystemPage) {
+    status.innerText = i18n("systemPageBlocked");
+    status.style.color = STATUS_COLORS.WARNING;
+    return;
   }
 
-  // Handle YouTube links directly
-  if (tab.url.includes("youtube.com/watch") || tab.url.includes("youtu.be/")) {
-    const allUrls = [tab.url];
-    renderResults(allUrls, status); // Call a new function to render results
+  if (isYoutube) {
+    renderResults([url], status);
   } else {
-    // Execute script in all frames to grab video sources
     chrome.scripting.executeScript({
       target: { tabId: tab.id, allFrames: true },
       func: grabVideoSrc,
     }, (results) => {
       if (chrome.runtime.lastError) {
         console.error("Error executing script:", chrome.runtime.lastError.message);
-        status.innerText = chrome.i18n.getMessage("scriptExecutionError");
-        status.style.color = "red";
+        status.innerText = i18n("scriptExecutionError");
+        status.style.color = STATUS_COLORS.ERROR;
         return;
       }
 
-      let allUrls = [];
-      if (results) {
-        // Collect all URLs into one array and remove duplicates
-        allUrls = [...new Set(results
-          .filter(res => res && res.result) // Filter out null or undefined results from frames
-          .map(res => res.result)
-          .flat() // in case multiple videos in one frame
-          .filter(url => url !== null && url !== undefined && url !== ''))]; // Further filter for null, undefined, or empty strings
-      }
-      renderResults(allUrls, status); // Call a new function to render results
+      const allUrls = results
+        ? [...new Set(
+            results
+              .flatMap(res => res?.result ?? [])
+              .filter(url => url && !url.startsWith('blob:'))
+          )]
+        : [];
+
+      renderResults(allUrls, status);
     });
   }
 });
 
+/**
+ * Executed in isolated context - does not have access to i18n or outer scope.
+ * @returns {string[]} Array of video URLs
+ */
 function grabVideoSrc() {
   const videos = Array.from(document.querySelectorAll('video'));
-  return videos.map(video => {
-    return video.currentSrc || video.src || video.querySelector('source')?.src || null;
-  });
+  const videoUrls = videos.map(video => 
+    video.currentSrc || video.src || video.querySelector('source')?.src || null
+  );
+
+  const m3u8Regex = /https:\/\/[^\s"')]+\.m3u8/gi;
+  const m3u8Urls = document.body.innerHTML.match(m3u8Regex) || [];
+
+  return [...videoUrls, ...m3u8Urls].filter(Boolean);
 }
 
 function renderResults(urls, statusElement) {
   const videoListContainer = document.getElementById('videoList');
+  
   if (urls.length > 0) {
-    statusElement.innerText = chrome.i18n.getMessage("videosFound", [String(urls.length)]);
+    statusElement.innerText = i18n("videosFound", [String(urls.length)]);
     const fragment = document.createDocumentFragment();
-    urls.forEach((url, index) => {
-      const item = createVideoItem(url, index);
-      fragment.appendChild(item);
+    urls.forEach(url => {
+      fragment.appendChild(createVideoItem(url));
     });
     videoListContainer.appendChild(fragment);
   } else {
-    statusElement.innerText = chrome.i18n.getMessage("videoNotFound");
-    statusElement.style.color = "red";
+    statusElement.innerText = i18n("videoNotFound");
+    statusElement.style.color = STATUS_COLORS.ERROR;
   }
 }
 
-function createVideoItem(url, index) {
+function createVideoItem(url) {
   const item = document.createElement('div');
   item.className = 'video-item';
 
@@ -78,29 +92,36 @@ function createVideoItem(url, index) {
   urlText.innerText = url;
   item.appendChild(urlText);
 
-  const copyBtn = document.createElement('button');
-  copyBtn.innerText = chrome.i18n.getMessage("copyLink");
+  const copyBtn = createButton(i18n("copyLink"));
   copyBtn.addEventListener('click', () => copyFn(url, copyBtn));
   item.appendChild(copyBtn);
 
-  const copyMpvBtn = document.createElement('button');
-  copyMpvBtn.innerText = chrome.i18n.getMessage("copyForMpv");
+  const copyMpvBtn = createButton(i18n("copyForMpv"));
   copyMpvBtn.addEventListener('click', () => copyFn(textToMpv(url), copyMpvBtn));
   item.appendChild(copyMpvBtn);
 
   return item;
 }
 
-function copyFn(url, btn) {
-  return copyToClipboard(url).then(() => {
+function createButton(text) {
+  const btn = document.createElement('button');
+  btn.innerText = text;
+  return btn;
+}
+
+async function copyFn(text, btn) {
+  try {
+    await copyToClipboard(text);
     const backupText = btn.innerText;
-    btn.innerText = chrome.i18n.getMessage("copied");
+    btn.innerText = i18n("copied");
     btn.style.background = COPY_SUCCESS_COLOR;
     setTimeout(() => {
       btn.innerText = backupText;
       btn.style.background = BUTTON_DEFAULT_COLOR;
     }, MESSAGE_TIMEOUT);
-  });
+  } catch (err) {
+    console.error('Copy failed:', err);
+  }
 }
 
 function copyToClipboard(text) {
@@ -108,12 +129,11 @@ function copyToClipboard(text) {
 }
 
 function textToMpv(text) {
-  return chrome.i18n.getMessage("mpvPrefix") + `"${text}"`;
+  return i18n("mpvPrefix") + `"${text}"`;
 }
+
 function processI18n() {
-  const elements = document.querySelectorAll('[i18n-content]');
-  for (const element of elements) {
-    const messageKey = element.getAttribute('i18n-content');
-    element.textContent = chrome.i18n.getMessage(messageKey);
-  }
+  document.querySelectorAll('[i18n-content]').forEach(element => {
+    element.textContent = i18n(element.getAttribute('i18n-content'));
+  });
 }
