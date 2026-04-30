@@ -57,14 +57,40 @@ document.addEventListener('DOMContentLoaded', async () => {
  */
 function grabVideoSrc() {
   const videos = Array.from(document.querySelectorAll('video'));
-  const videoUrls = videos.map(video => 
-    video.currentSrc || video.src || video.querySelector('source')?.src || null
+  const videoUrls = videos.map(video =>
+      video.currentSrc || video.src || video.querySelector('source')?.src || null
   );
 
   const m3u8Regex = /https:\/\/[^\s"')]+\.m3u8/gi;
   const m3u8Urls = document.body.innerHTML.match(m3u8Regex) || [];
 
-  return [...videoUrls, ...m3u8Urls].filter(Boolean);
+  const base64Urls = (() => {
+    const base64Regex = /([0-9a-zA-Z]{20,})={1,5}/g;
+    const allBase64 = document.body.innerHTML.match(base64Regex) || [];
+    const foundUrls = allBase64.map(base64 => {
+      try {
+        const decoded = decodeUrlSafeBase64(base64);
+        if (decoded.includes('.m3u8')) {
+          return decoded;
+        }
+        const reversed = decoded.split('').reverse().join('');
+        if (reversed.includes('.m3u8')) {
+          return reversed;
+        }
+      } catch (e) {
+        // ignore decode errors
+      }
+    });
+
+    return [...new Set(foundUrls)];
+  })();
+
+  function decodeUrlSafeBase64(str) {
+    let base64 = str.replace(/-/g, '+').replace(/_/g, '/').replace(/=/g, '');
+    return atob(base64);
+  }
+
+  return [...videoUrls, ...m3u8Urls, ...base64Urls].filter(Boolean);
 }
 
 function renderResults(urls, statusElement) {
